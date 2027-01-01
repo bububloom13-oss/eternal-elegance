@@ -90,3 +90,11 @@ Tambahkan `?cek=1` di alamat untuk memeriksa data dan foto sebelum dikirim ke pe
 - [ ] Tahap 11-12 (panduan deployment dilengkapi di Tahap 12)
 
 RSVP dan buku tamu berjalan dalam mode demo sampai `guestForms.endpoint` diisi.
+
+## Tema Royal Javanese Wedding
+- Jalankan: buka folder di VS Code, klik kanan `index.html`, pilih Open with Live Server. Nama tamu: `?to=Nama`. Cek aset: `?cek=1`.
+- Cloudflare Pages: unggah folder ini, tanpa build command, output directory `/`.
+- Tema: `css/royal.css`, `js/royal.js`. Ornamen `assets/icons/*.svg` dibuat khusus untuk proyek ini.
+- Font (Cinzel, Cormorant Garamond, Lora, Noto Sans Javanese) dari Google Fonts, lisensi OFL.
+- Foto dan musik berasal dari proyek asli; pastikan Anda memiliki izin memakainya. Ganti dengan foto adat Jawa pasangan.
+- Sebelum disebar: isi `js/data.js`, lalu jalankan `node tools/set-meta.js`.
