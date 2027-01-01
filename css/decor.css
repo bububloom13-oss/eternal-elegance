@@ -1,0 +1,143 @@
+/* Dekorasi dan interaksi tambahan. Hapus baris <link> di index.html untuk tampilan polos. */
+
+/* --- Ornamen bunga di sudut --- */
+.has-sprig { overflow-x: hidden; }
+.section.has-sprig, .closing.has-sprig { position: relative; isolation: isolate; }
+.section > .sprig, .closing > .sprig, .cover > .sprig {
+  position: absolute;
+  z-index: -1;
+  width: clamp(7rem, 26vw, 13rem);
+  max-width: none;
+  margin: 0;
+  pointer-events: none;
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.2;
+  opacity: .75;
+}
+.sprig .leaf { fill: rgb(198 169 107 / .18); }
+.sprig .petal-line { fill: rgb(232 221 200 / .55); }
+.sprig circle { fill: var(--gold); stroke: none; }
+.sprig--tl { top: 0; left: 0; }
+.sprig--br { right: 0; bottom: 0; transform: rotate(180deg); }
+.cover { isolation: isolate; }
+.cover > .sprig { position: fixed; width: clamp(8rem, 32vw, 15rem); }
+
+/* Tekstur titik halus */
+.section--soft { background-image: radial-gradient(rgb(198 169 107 / .22) 1px, transparent 1.5px); background-size: 22px 22px; }
+
+/* Garis hias di bawah judul */
+.flourish { position: relative; padding-bottom: 1.25rem; }
+.flourish::before, .flourish::after { content: ""; position: absolute; left: 50%; }
+.flourish::before { bottom: 0; width: 9rem; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); transform: translateX(-50%); transition: width 1s ease; }
+.flourish::after { bottom: -.22rem; width: .45rem; height: .45rem; background: var(--gold); transform: translateX(-50%) rotate(45deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .flourish:not(.is-seen)::before { width: 0; }
+}
+
+/* --- Gerak lembut --- */
+.hero { overflow: hidden; }
+.hero.is-live .hero__photo { animation: slow-zoom 14s ease-out both; }
+@keyframes slow-zoom { from { transform: scale(1.14); } to { transform: scale(1); } }
+.button:active, .gallery button:active, .dock button:active { transform: scale(.95); }
+.person__photo, .closing__photo { transition: transform var(--ease), outline-offset var(--ease); }
+@media (hover: hover) {
+  .person__photo:hover, .closing__photo:hover { transform: translateY(-.4rem); outline-offset: .8rem; }
+}
+.event { transition: box-shadow var(--ease), translate var(--ease); }
+@media (hover: hover) { .event:hover { translate: 0 -.3rem; box-shadow: 0 1rem 2rem rgb(59 48 40 / .12); } }
+
+.event .button--ghost { margin-top: var(--space-1); color: var(--brown); background: transparent; }
+.event .button--ghost:hover { background: var(--champagne); }
+.event .button + .button--ghost { margin-left: .25rem; }
+
+/* --- Garis progres --- */
+.progress { position: fixed; inset: 0 0 auto 0; z-index: 6; height: 3px; background: var(--gold); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+
+/* --- Kelopak --- */
+.petals { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.petals i {
+  position: absolute;
+  top: -5%;
+  background: linear-gradient(140deg, var(--champagne), var(--gold));
+  border-radius: 100% 0 100% 0;
+  opacity: .6;
+  animation: fall linear infinite;
+}
+.petals.is-paused i { animation-play-state: paused; }
+@keyframes fall {
+  to { transform: translate(var(--drift), 112vh) rotate(420deg); }
+}
+.bit { position: fixed; z-index: 15; width: 8px; height: 11px; background: var(--gold); border-radius: 100% 0 100% 0; pointer-events: none; }
+
+/* --- Menu bawah --- */
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(.5rem + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  justify-content: space-around;
+  width: min(calc(100% - 1rem), 30rem);
+  padding: .25rem;
+  background: rgb(59 48 40 / .94);
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  transform: translateX(-50%);
+  transition: opacity 300ms, visibility 300ms;
+}
+.dock.is-away { opacity: 0; visibility: hidden; }
+.dock button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  font: .625rem var(--font-body);
+  color: var(--ivory);
+  background: none;
+  border: 0;
+  border-radius: 1.5rem;
+  cursor: pointer;
+}
+.dock svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.dock button[aria-current] { color: var(--brown); background: var(--champagne); }
+
+.has-dock .music { bottom: calc(4.75rem + env(safe-area-inset-bottom)); }
+.has-dock .toast { bottom: calc(8.5rem + env(safe-area-inset-bottom)); }
+.has-dock .closing { padding-bottom: 9rem; }
+.has-dock .lightbox { z-index: 30; }
+
+/* --- Foto mempelai di cover (pria kiri, wanita kanan, sesuai urutan nama) --- */
+.cover__portraits { display: flex; justify-content: center; gap: 1rem; flex-shrink: 0; margin-top: var(--space-2); }
+.cover__portraits img {
+  width: clamp(4.5rem, 13vh, 7.5rem);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  border: 3px solid var(--white);
+  border-radius: 10rem 10rem 0 0;
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+.cover__frame > .cover__portraits + .names { margin-top: var(--space-2); }
+
+@media (max-height: 700px) {
+  .cover__portraits { margin-top: var(--space-1); }
+  .cover__portraits img { width: 4rem; }
+  .cover__portraits ~ .ornament { display: none; }
+  .cover .cover__frame .names { font-size: 2rem; }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .cover__frame > .cover__portraits { grid-area: 1 / 2; margin: 0; }
+  .cover__frame > .eyebrow { grid-row: 1; }
+  .cover__frame > .names { grid-area: 2 / 1; }
+  .cover__frame > .cover__date { grid-area: 3 / 1; }
+  .cover__frame > .cover__guest { grid-area: 2 / 2; }
+  .cover__frame > .button { grid-area: 3 / 2; }
+  .cover__portraits img { width: 3.5rem; }
+}
+

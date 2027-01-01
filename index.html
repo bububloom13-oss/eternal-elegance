@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- META:START (dibuat oleh tools/set-meta.js, jangan diedit manual) -->
+  <title>Undangan Pernikahan Nama Pria &amp; Nama Wanita</title>
+  <meta name="description" content="12 Juni 2027. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Undangan Pernikahan Nama Pria &amp; Nama Wanita">
+  <meta property="og:description" content="12 Juni 2027. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada hari bahagia kami.">
+  <meta property="og:url" content="https://contoh-domain.com/">
+  <meta property="og:image" content="https://contoh-domain.com/assets/images/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- META:END -->
+
+  <meta name="theme-color" content="#F8F5EF">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/decor.css">
+</head>
+<body>
+  <noscript><p class="noscript">Aktifkan JavaScript untuk membuka undangan ini.</p></noscript>
+
+  <!-- A. OPENING COVER -->
+  <div class="cover" id="cover" role="dialog" aria-modal="true" aria-labelledby="cover-title">
+    <div class="cover__frame">
+      <p class="eyebrow">The Wedding of</p>
+      <h1 class="names" id="cover-title">
+        <span data-bind="couple.groom.nickname"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="couple.bride.nickname"></span>
+      </h1>
+      <svg class="ornament" viewBox="0 0 160 24" aria-hidden="true">
+        <path d="M4 12h52M104 12h52"/>
+        <path d="M80 4c5 4 5 12 0 16-5-4-5-12 0-16zM76 12c-5-6-11-6-15 0 4 6 10 6 15 0zM84 12c5-6 11-6 15 0-4 6-10 6-15 0z"/>
+      </svg>
+      <p class="cover__date" data-date="weddingDate"></p>
+      <div class="cover__guest">
+        <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+        <p class="cover__name" data-guest></p>
+      </div>
+      <button class="button" id="open-button" type="button">Buka Undangan</button>
+    </div>
+  </div>
+
+  <main id="invitation">
+    <!-- B. HERO -->
+    <section class="hero" aria-label="Pembuka">
+      <img class="hero__photo" data-src="images.hero" alt="Foto utama pasangan" fetchpriority="high">
+      <div class="hero__content">
+        <p class="eyebrow">Kami Akan Menikah</p>
+        <h1 class="names" id="hero-title" tabindex="-1">
+          <span data-bind="couple.groom.nickname"></span>
+          <span class="amp">&amp;</span>
+          <span data-bind="couple.bride.nickname"></span>
+        </h1>
+        <p class="quote" data-bind="texts.hero"></p>
+        <div class="divider" aria-hidden="true"></div>
+        <p data-date="weddingDate"></p>
+      </div>
+    </section>
+
+    <!-- C. WEDDING INTRODUCTION -->
+    <section class="section intro reveal" aria-labelledby="intro-title">
+      <h2 id="intro-title" data-bind="texts.introTitle"></h2>
+      <p data-bind="texts.intro"></p>
+      <div class="divider" aria-hidden="true"></div>
+      <blockquote class="quote" data-bind="texts.quote"></blockquote>
+      <p class="eyebrow intro__date" data-date="weddingDate"></p>
+    </section>
+
+    <!-- D. COUPLE PROFILE -->
+    <section class="section section--soft" aria-labelledby="couple-title">
+      <h2 id="couple-title">Mempelai</h2>
+      <div class="couple">
+        <article class="person reveal">
+          <img class="person__photo" data-src="couple.groom.photo" alt="Foto mempelai pria" loading="lazy" width="900" height="1200">
+          <h3 data-bind="couple.groom.fullName"></h3>
+          <p class="person__order" data-bind="couple.groom.childOrder"></p>
+          <p data-bind="couple.groom.father"></p>
+          <p>&amp; <span data-bind="couple.groom.mother"></span></p>
+        </article>
+        <p class="couple__amp" aria-hidden="true">&amp;</p>
+        <article class="person reveal">
+          <img class="person__photo" data-src="couple.bride.photo" alt="Foto mempelai wanita" loading="lazy" width="900" height="1200">
+          <h3 data-bind="couple.bride.fullName"></h3>
+          <p class="person__order" data-bind="couple.bride.childOrder"></p>
+          <p data-bind="couple.bride.father"></p>
+          <p>&amp; <span data-bind="couple.bride.mother"></span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- E. LOVE STORY -->
+    <section class="section" aria-labelledby="story-title">
+      <h2 id="story-title">Kisah Cinta Kami</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- F. COUNTDOWN -->
+    <section class="section section--dark" aria-labelledby="countdown-title">
+      <h2 id="countdown-title">Menuju Hari Bahagia</h2>
+      <div class="countdown" id="countdown" role="timer">
+        <p><strong data-unit="days">0</strong><span>Hari</span></p>
+        <p><strong data-unit="hours">00</strong><span>Jam</span></p>
+        <p><strong data-unit="minutes">00</strong><span>Menit</span></p>
+        <p><strong data-unit="seconds">00</strong><span>Detik</span></p>
+      </div>
+      <p class="quote" id="countdown-message" hidden></p>
+    </section>
+
+    <!-- G. WEDDING EVENT -->
+    <section class="section section--soft" aria-labelledby="event-title">
+      <h2 id="event-title">Rangkaian Acara</h2>
+      <div class="events" id="events"></div>
+    </section>
+
+    <!-- H. GALLERY -->
+    <section class="section" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Galeri</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <!-- J. RSVP -->
+    <section class="section section--soft" aria-labelledby="rsvp-title">
+      <h2 id="rsvp-title">Konfirmasi Kehadiran</h2>
+      <p class="demo-note" data-demo hidden>Mode demo: data hanya tersimpan di browser ini dan tidak terkirim kepada mempelai.</p>
+      <form class="form" id="rsvp-form" novalidate>
+        <label for="rsvp-name">Nama</label>
+        <input id="rsvp-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+
+        <label for="rsvp-status">Kehadiran</label>
+        <select id="rsvp-status" name="status" required>
+          <option value="">Pilih salah satu</option>
+          <option>Hadir</option>
+          <option>Tidak Hadir</option>
+          <option>Masih Ragu</option>
+        </select>
+
+        <label for="rsvp-guests">Jumlah tamu</label>
+        <input id="rsvp-guests" name="guests" type="number" min="1" value="1" inputmode="numeric" required>
+
+        <input class="form__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button" type="submit">Kirim</button>
+        <p class="form__status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- K. GUESTBOOK -->
+    <section class="section" aria-labelledby="wish-title">
+      <h2 id="wish-title">Ucapan &amp; Doa</h2>
+      <p class="demo-note" data-demo hidden>Mode demo: ucapan hanya terlihat di browser ini.</p>
+      <form class="form" id="wish-form" novalidate>
+        <label for="wish-name">Nama</label>
+        <input id="wish-name" name="name" type="text" maxlength="60" autocomplete="name" required>
+
+        <label for="wish-message">Ucapan dan doa</label>
+        <textarea id="wish-message" name="message" rows="4" maxlength="500" required></textarea>
+        <small>Nama dan ucapan Anda akan tampil di halaman ini.</small>
+
+        <input class="form__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="button" type="submit">Kirim Ucapan</button>
+        <p class="form__status" role="status"></p>
+      </form>
+      <p class="wishes-info" id="wishes-info">Memuat ucapan…</p>
+      <ul class="wishes" id="wishes" aria-label="Daftar ucapan" tabindex="0"></ul>
+    </section>
+
+    <!-- L. DIGITAL GIFT -->
+    <section class="section section--soft" id="gift" aria-labelledby="gift-title">
+      <h2 id="gift-title">Tanda Kasih</h2>
+      <p>Doa restu Anda adalah hadiah terindah. Jika ingin mengirim tanda kasih, Anda dapat melalui:</p>
+      <div class="gifts" id="gifts"></div>
+    </section>
+
+    <!-- M. CLOSING -->
+    <section class="closing reveal" aria-labelledby="closing-title">
+      <img class="closing__photo" data-src="images.closing" alt="Foto penutup pasangan" loading="lazy" width="1200" height="1600">
+      <p data-bind="texts.closing"></p>
+      <p class="quote" data-bind="texts.thanks"></p>
+      <div class="divider" aria-hidden="true"></div>
+      <p class="eyebrow">Kami yang berbahagia</p>
+      <h2 class="names" id="closing-title">
+        <span data-bind="couple.groom.nickname"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="couple.bride.nickname"></span>
+      </h2>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Foto galeri">
+    <img id="lightbox-image" alt="">
+    <p class="lightbox__count" id="lightbox-count" aria-live="polite"></p>
+    <button type="button" class="lightbox__btn lightbox__close" data-action="close" aria-label="Tutup">&#215;</button>
+    <button type="button" class="lightbox__btn lightbox__prev" data-action="prev" aria-label="Foto sebelumnya">&#8249;</button>
+    <button type="button" class="lightbox__btn lightbox__next" data-action="next" aria-label="Foto berikutnya">&#8250;</button>
+  </dialog>
+
+  <p class="toast" id="toast" role="status"></p>
+
+  <!-- I. MUSIK -->
+  <button type="button" class="music" id="music-button" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>
+    </svg>
+  </button>
+
+  <!-- MODE CEK: buka dengan ?cek=1 untuk memeriksa data dan aset pelanggan -->
+  <aside class="check" id="check" hidden>
+    <header class="check__head">
+      <p class="check__guest">Kepada Yth. <strong data-guest></strong></p>
+      <p class="check__names">
+        <span data-bind="couple.groom.nickname"></span>
+        <span class="amp">&amp;</span>
+        <span data-bind="couple.bride.nickname"></span>
+      </p>
+      <div class="divider" aria-hidden="true"></div>
+      <p data-date="weddingDate"></p>
+      <p class="quote" data-bind="texts.hero"></p>
+    </header>
+
+    <section aria-labelledby="photo-title">
+      <h2 id="photo-title">Foto</h2>
+      <div class="check__photos">
+        <img data-src="images.hero" alt="Foto utama pasangan">
+        <img data-src="couple.groom.photo" alt="Foto mempelai pria">
+        <img data-src="couple.bride.photo" alt="Foto mempelai wanita">
+      </div>
+    </section>
+
+    <section aria-labelledby="status-title">
+      <h2 id="status-title">Status Proyek</h2>
+      <ul class="check__status" id="status"></ul>
+    </section>
+  </aside>
+
+  <!-- Urutan penting: data.js harus paling atas -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/sections.js"></script>
+  <script src="js/cover.js"></script>
+  <script src="js/check.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/interaction.js"></script>
+  <script src="js/decor.js"></script>
+</body>
+</html>
